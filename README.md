@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Movie Diary
 
 Movie Diary is an Angular movie watchlist for tracking films you want to watch, are watching, or have watched. The app supports searching the list, adding movies, viewing movie details, and archiving movies.
