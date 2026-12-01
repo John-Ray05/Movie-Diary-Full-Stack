@@ -38,6 +38,29 @@ Open [http://localhost:4200](http://localhost:4200). The Angular dev server prox
 | `npm test` | Run the Angular unit tests |
 
 This repository is an Angular application; it does not contain a Laravel `artisan` file or an `npm run dev` script.
-=======
-# Movie-Diary-Full-Stack
->>>>>>> 5e8ab22f050ddbed9cc7810910adc3e877de4b80
+
+## Unit tests
+
+The project uses Jasmine with the Karma runner and Angular's HTTP testing utilities.
+No JSON Server process is needed for tests; API requests are mocked.
+
+```bash
+npm run test:ci
+```
+
+This runs the complete suite once in ChromeHeadless. If Chrome is not installed,
+set `CHROME_BIN` to a Chromium browser executable (for example Microsoft Edge).
+On Windows PowerShell:
+
+```powershell
+$env:CHROME_BIN = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+npm run test:ci
+```
+
+Behavior tests cover:
+- Movie API loading, failed requests, saved state, and partial bulk archive failures.
+- Search by title, genre, and year, excluding archived movies.
+- Form validation, trimmed inputs, zero ratings, save failure, and retry state.
+- Bulk archive selection, duplicate submission prevention, and retry after failure.
+
+Run `npm run test:ci -- --code-coverage` to generate a local coverage report.
