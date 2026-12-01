@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Movie Diary
 
 Movie Diary is an Angular movie watchlist for tracking films you want to watch, are watching, or have watched. The app supports searching the list, adding movies, viewing movie details, and archiving movies.
@@ -38,3 +39,6 @@ Open [http://localhost:4200](http://localhost:4200). The Angular dev server prox
 | `npm test` | Run the Angular unit tests |
 
 This repository is an Angular application; it does not contain a Laravel `artisan` file or an `npm run dev` script.
+=======
+# Movie-Diary-Full-Stack
+>>>>>>> 5e8ab22f050ddbed9cc7810910adc3e877de4b80
