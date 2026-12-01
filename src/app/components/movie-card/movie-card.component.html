@@ -1,0 +1,63 @@
+@if (movie; as movie) {
+  <article class="movie-card">
+    <a class="movie-card-link" [routerLink]="['/movies', movie.id]" [attr.aria-label]="'View details for ' + movie.title">
+      <div class="movie-art">
+        @if (movie.posterUrl) {
+          <img [src]="movie.posterUrl" [alt]="'Poster for ' + movie.title" loading="lazy">
+        } @else {
+          <div class="poster-fallback" aria-hidden="true">
+            <span>{{ movie.title.charAt(0) }}</span>
+            <span class="film-mark">FILM</span>
+          </div>
+        }
+      </div>
+
+      <div class="movie-details">
+        <div class="movie-heading">
+          <h3>{{ movie.title.toUpperCase() }}</h3>
+          @if (movie.rating != null) {
+            <span class="rating" aria-label="Rating">{{ movie.rating }}<span>/10</span></span>
+          }
+        </div>
+
+        <p class="movie-meta">
+          <span>{{ movie.releaseYear }}</span>
+          @if (movie.genre) {
+            <span class="meta-divider" aria-hidden="true">·</span>
+            <span>{{ movie.genre }}</span>
+          }
+        </p>
+
+        <span class="status-badge" [class]="'status-badge status-' + movie.status">
+          {{ movie.status === 'to-watch' ? 'To watch' : movie.status === 'watching' ? 'Watching' : 'Watched' }}
+        </span>
+      </div>
+    </a>
+
+    <div class="movie-actions">
+      @if (!archived && selectable) {
+        <label class="select-movie">
+          <input
+            type="checkbox"
+            [checked]="selected"
+            [disabled]="deleting"
+            [attr.aria-label]="'Select ' + movie.title"
+            (change)="onSelectionChange($event)"
+          >
+          <span>Select</span>
+        </label>
+      }
+      @if (!archived) {
+        <button type="button" class="update-status" [disabled]="updatingStatus() || deleting" (click)="updateMovieStatus()">
+          <span class="update-icon">{{ updatingStatus() ? 'Updating…' : 'Update Movie Status ✏️' }}</span>
+        </button>
+        <button type="button" class="delete-movie" [disabled]="deleting" (click)="deleteRequested.emit(movie.id)">
+          {{ deleting ? 'Archiving…' : 'Archive' }}
+        </button>
+      }
+      @if (statusError()) {
+        <small class="status-error" role="alert">{{ statusError() }}</small>
+      }
+    </div>
+  </article>
+}

@@ -1,0 +1,7 @@
+@if (isLoading()) {
+  <p class="archive-message" role="status">Loading archived movies…</p>
+} @else if (loadError()) {
+  <p class="archive-message archive-error" role="alert">{{ loadError() }}</p>
+} @else {
+  <app-watch-list [movies]="archivedMovies()" [archivedView]="true"></app-watch-list>
+}

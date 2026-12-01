@@ -1,0 +1,11 @@
+@if (isLoading()) {
+  <p class="request-message" role="status">Loading movies…</p>
+} @else if (loadError()) {
+  <p class="request-message request-error" role="alert">{{ loadError() }}</p>
+} @else {
+  <app-movie-search
+    [searchTerm]="searchTerm()"
+    (searchTermChange)="updateSearchTerm($event)"
+  ></app-movie-search>
+  <app-watch-list [movies]="filteredMovies()" [searchTerm]="searchTerm()"></app-watch-list>
+}

@@ -1,59 +1,40 @@
-# MovieWatchlist
+# Movie Diary
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Movie Diary is an Angular movie watchlist for tracking films you want to watch, are watching, or have watched. The app supports searching the list, adding movies, viewing movie details, and archiving movies.
 
-## Development server
+## Requirements
 
-To start a local development server, run:
+- Node.js and npm
 
-```bash
-ng serve
-```
+## Getting started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install the project dependencies:
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The app uses JSON Server as a local API. Start it in one terminal:
 
 ```bash
-ng generate --help
+npm run start:api
 ```
 
-## Building
-
-To build the project run:
+Start the Angular development server in a second terminal:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open [http://localhost:4200](http://localhost:4200). The Angular dev server proxies `/api` requests to JSON Server at `http://localhost:3000`; keep both processes running while using the app.
 
-## Running unit tests
+## Available scripts
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the Angular development server with the API proxy |
+| `npm run start:api` | Start JSON Server using `db.json` on port 3000 |
+| `npm run build` | Build the Angular app |
+| `npm test` | Run the Angular unit tests |
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This repository is an Angular application; it does not contain a Laravel `artisan` file or an `npm run dev` script.

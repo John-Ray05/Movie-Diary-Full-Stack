@@ -1,0 +1,230 @@
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 154px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: #151e2e;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.movie-card-link {
+  display: flex;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-card-link:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: -3px;
+}
+
+.movie-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.movie-art {
+  position: relative;
+  flex: 0 0 112px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(251, 191, 36, 0.4), transparent 32%),
+    linear-gradient(145deg, #34445c, #172235 70%);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.movie-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.poster-fallback {
+  position: absolute;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  inset: 0;
+  background:
+    radial-gradient(circle, transparent 28%, rgba(255, 255, 255, 0.13) 29%, transparent 30%),
+    radial-gradient(circle, transparent 42%, rgba(255, 255, 255, 0.13) 43%, transparent 44%);
+}
+
+.poster-fallback > span:first-child {
+  z-index: 1;
+  font-family: Georgia, serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+}
+
+.film-mark {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.movie-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 1rem 1.15rem;
+}
+
+.movie-heading {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.movie-heading h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.rating {
+  flex: 0 0 auto;
+  color: #fbbf24;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.rating span {
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.movie-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.9rem;
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.meta-divider {
+  color: #64748b;
+}
+
+.status-badge {
+  padding: 0.28rem 0.58rem;
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.1);
+  color: #fcd34d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-watching {
+  border-color: rgba(96, 165, 250, 0.24);
+  background: rgba(96, 165, 250, 0.1);
+  color: #93c5fd;
+}
+
+.status-watched {
+  border-color: rgba(52, 211, 153, 0.24);
+  background: rgba(52, 211, 153, 0.1);
+  color: #6ee7b7;
+}
+
+.movie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0 1rem 0.85rem;
+}
+
+.select-movie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.select-movie input {
+  accent-color: #fbbf24;
+}
+
+.delete-movie {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 6px;
+  background: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.delete-movie:hover {
+  background: rgba(248, 113, 113, 0.2);
+}
+
+.delete-movie:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status-error {
+  color: #fca5a5;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 420px) {
+  .movie-art {
+    flex-basis: 88px;
+  }
+
+  .movie-details {
+    padding: 0.85rem;
+  }
+}
+
+.update-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #fbbf24;
+  color: #1e293b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}.update-status:hover {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.update-status:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}

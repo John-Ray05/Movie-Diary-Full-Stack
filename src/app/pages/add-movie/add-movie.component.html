@@ -1,0 +1,88 @@
+<section class="add-movie" aria-labelledby="add-movie-title">
+  <div class="form-heading">
+    <div>
+      <p class="form-eyebrow">Grow your collection</p>
+      <h2 id="add-movie-title">Add a movie</h2>
+    </div>
+    @if (movieAdded()) {
+      <p class="success-message" role="status">Movie added to your watchlist.</p>
+    }
+    @if (saveError()) {
+      <p class="save-error" role="alert">{{ saveError() }}</p>
+    }
+  </div>
+
+  <form [formGroup]="movieForm" (ngSubmit)="addMovie()" novalidate>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="movie-title">Title <span aria-hidden="true">*</span></label>
+        <input id="movie-title" type="text" formControlName="title" maxlength="200" autocomplete="off">
+        @if (movieForm.controls.title.touched && (movieForm.controls.title.hasError('required') || movieForm.controls.title.hasError('pattern'))) {
+          <small class="field-error">Enter a movie title.</small>
+        } @else if (movieForm.controls.title.touched && movieForm.controls.title.hasError('maxlength')) {
+          <small class="field-error">Title must be 200 characters or fewer.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="movie-year">Release year <span aria-hidden="true">*</span></label>
+        <input id="movie-year" type="number" formControlName="releaseYear" min="1888" [max]="movieRules.releaseYear.max" step="1">
+        @if (movieForm.controls.releaseYear.touched && movieForm.controls.releaseYear.invalid) {
+          <small class="field-error">
+            @if (movieForm.controls.releaseYear.hasError('required')) {
+              Enter a release year.
+            } @else if (movieForm.controls.releaseYear.hasError('min')) {
+              Year must be 1888 or later.
+            } @else if (movieForm.controls.releaseYear.hasError('max')) {
+              Year must be {{ movieRules.releaseYear.max }} or earlier.
+            } @else {
+              Enter a whole-number year.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="movie-genre">Genre</label>
+        <input id="movie-genre" type="text" formControlName="genre" maxlength="80" autocomplete="off">
+        @if (movieForm.controls.genre.touched && movieForm.controls.genre.hasError('maxlength')) {
+          <small class="field-error">Genre must be 80 characters or fewer.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="movie-status">Status <span aria-hidden="true">*</span></label>
+        <select id="movie-status" formControlName="status">
+          <option value="to-watch">To watch</option>
+          <option value="watching">Watching</option>
+          <option value="watched">Watched</option>
+        </select>
+        @if (movieForm.controls.status.touched && movieForm.controls.status.hasError('required')) {
+          <small class="field-error">Choose a movie status.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="movie-rating">Rating <span class="optional-label">(optional, 0–10)</span></label>
+        <input id="movie-rating" type="number" formControlName="rating" min="0" max="10" step="0.1">
+        @if (movieForm.controls.rating.touched && movieForm.controls.rating.hasError('min')) {
+          <small class="field-error">Rating cannot be less than 0.</small>
+        } @else if (movieForm.controls.rating.touched && movieForm.controls.rating.hasError('max')) {
+          <small class="field-error">Rating cannot be greater than 10.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="movie-poster">Poster URL <span class="optional-label">(optional)</span></label>
+        <input id="movie-poster" type="url" formControlName="posterUrl" placeholder="https://example.com/poster.jpg" autocomplete="url">
+        @if (movieForm.controls.posterUrl.touched && movieForm.controls.posterUrl.hasError('pattern')) {
+          <small class="field-error">Enter a valid URL beginning with http:// or https://.</small>
+        }
+      </div>
+    </div>
+
+    <button class="submit-movie" type="submit" [disabled]="isSaving()">
+      {{ isSaving() ? 'Adding…' : 'Add movie' }}
+    </button>
+  </form>
+</section>

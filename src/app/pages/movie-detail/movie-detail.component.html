@@ -1,0 +1,118 @@
+<section class="movie-detail-page">
+  <a class="back-link" routerLink="/">← Back to watchlist</a>
+
+  @if (isLoading()) {
+    <p class="detail-message" role="status">Loading movie…</p>
+  } @else if (loadError()) {
+    <div class="not-found" role="alert">
+      <p class="detail-eyebrow">Unable to load movie</p>
+      <h1>{{ loadError() }}</h1>
+      <a class="return-link" routerLink="/">Return to watchlist</a>
+    </div>
+  } @else {
+    @if (movie(); as movie) {
+      <article class="movie-detail-card">
+        @if (movie.posterUrl) {
+          <img class="detail-poster" [src]="movie.posterUrl" [alt]="'Poster for ' + movie.title">
+        } @else {
+          <div class="detail-poster poster-fallback" aria-hidden="true">
+            <span>{{ movie.title.charAt(0) }}</span>
+          </div>
+        }
+
+        <div class="detail-content">
+          <p class="detail-eyebrow">Movie details</p>
+          <h1>{{ movie.title }}</h1>
+          <p class="detail-meta">
+            <span>{{ movie.releaseYear }}</span>
+            @if (movie.genre) {
+              <span aria-hidden="true">·</span>
+              <span>{{ movie.genre }}</span>
+            }
+          </p>
+          <span class="status-badge" [class]="'status-badge status-' + movie.status">
+            {{ movie.status === 'to-watch' ? 'To watch' : movie.status === 'watching' ? 'Watching' : 'Watched' }}
+          </span>
+
+          @if (movie.rating != null) {
+            <p class="detail-rating">★ {{ movie.rating }} <span>/ 10</span></p>
+          }
+          <button type="button" class="edit-movie-button" (click)="startEditing()">Edit movie</button>
+          @if (saveSuccess()) {
+            <p class="save-success" role="status">Movie details saved.</p>
+          }
+        </div>
+      </article>
+
+      @if (isEditing()) {
+        <section class="edit-panel" aria-labelledby="edit-movie-title">
+          <h2 id="edit-movie-title">Edit movie</h2>
+          <form [formGroup]="editForm" (ngSubmit)="saveChanges()" novalidate>
+            <div class="edit-grid">
+              <div class="edit-field">
+                <label for="edit-title">Title</label>
+                <input id="edit-title" type="text" formControlName="title" maxlength="200">
+                @if (editForm.controls.title.touched && editForm.controls.title.invalid) {
+                  <small class="edit-error">Enter a title of 1–200 characters.</small>
+                }
+              </div>
+              <div class="edit-field">
+                <label for="edit-year">Release year</label>
+                <input id="edit-year" type="number" formControlName="releaseYear" min="1888" [max]="movieRules.releaseYear.max" step="1">
+                @if (editForm.controls.releaseYear.touched && editForm.controls.releaseYear.invalid) {
+                  <small class="edit-error">Enter a whole-number year between 1888 and {{ movieRules.releaseYear.max }}.</small>
+                }
+              </div>
+              <div class="edit-field">
+                <label for="edit-genre">Genre</label>
+                <input id="edit-genre" type="text" formControlName="genre" maxlength="80">
+                @if (editForm.controls.genre.touched && editForm.controls.genre.invalid) {
+                  <small class="edit-error">Genre must be 80 characters or fewer.</small>
+                }
+              </div>
+              <div class="edit-field">
+                <label for="edit-status">Status</label>
+                <select id="edit-status" formControlName="status">
+                  <option value="to-watch">To watch</option>
+                  <option value="watching">Watching</option>
+                  <option value="watched">Watched</option>
+                </select>
+              </div>
+              <div class="edit-field">
+                <label for="edit-rating">Rating (optional)</label>
+                <input id="edit-rating" type="number" formControlName="rating" min="0" max="10" step="0.1">
+                @if (editForm.controls.rating.touched && editForm.controls.rating.invalid) {
+                  <small class="edit-error">Rating must be between 0 and 10.</small>
+                }
+              </div>
+              <div class="edit-field">
+                <label for="edit-poster">Poster URL (optional)</label>
+                <input id="edit-poster" type="url" formControlName="posterUrl" placeholder="https://example.com/poster.jpg">
+                @if (editForm.controls.posterUrl.touched && editForm.controls.posterUrl.invalid) {
+                  <small class="edit-error">Enter a URL beginning with http:// or https://.</small>
+                }
+              </div>
+            </div>
+
+            @if (saveError()) {
+              <p class="save-error" role="alert">{{ saveError() }}</p>
+            }
+            <div class="edit-actions">
+              <button type="submit" class="edit-movie-button" [disabled]="isSaving()">
+                {{ isSaving() ? 'Saving…' : 'Save changes' }}
+              </button>
+              <button type="button" class="cancel-edit-button" [disabled]="isSaving()" (click)="isEditing.set(false)">Cancel</button>
+            </div>
+          </form>
+        </section>
+      }
+    } @else {
+      <div class="not-found" role="status">
+        <p class="detail-eyebrow">404 · Movie not found</p>
+        <h1>This movie doesn't exist in your watchlist.</h1>
+        <p>It may have been removed, or the link may contain an invalid movie ID.</p>
+        <a class="return-link" routerLink="/">Return to watchlist</a>
+      </div>
+    }
+  }
+</section>

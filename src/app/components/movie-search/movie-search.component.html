@@ -1,0 +1,11 @@
+<label class="search-box">
+  <span class="search-icon" aria-hidden="true">⌕</span>
+  <span class="visually-hidden">Search movies by title, genre, or year</span>
+  <input
+    type="search"
+    [value]="searchTerm"
+    (input)="onSearch($event)"
+    placeholder="Search movies by title, genre, or year..."
+    autocomplete="off"
+  >
+</label>

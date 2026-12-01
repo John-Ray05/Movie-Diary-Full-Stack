@@ -1,0 +1,50 @@
+main {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.signal-demo {
+    display: flex;
+    max-width: 1100px;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto 1rem;
+    padding: 0 1.5rem;
+}
+
+.signal-demo p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.signal-demo strong {
+    color: #fbbf24;
+}
+
+.signal-demo button {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 8px;
+    background: rgba(251, 191, 36, 0.1);
+    color: #fcd34d;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.signal-demo button:hover {
+    background: rgba(251, 191, 36, 0.18);
+}

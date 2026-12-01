@@ -1,0 +1,114 @@
+{
+  "movies": [
+    {
+      "id": "1",
+      "title": "Inception",
+      "releaseYear": 2010,
+      "genre": "Sci-Fi",
+      "status": "watched",
+      "rating": 8.8,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "2",
+      "title": "The Matrix",
+      "releaseYear": 1999,
+      "genre": "Action",
+      "status": "watching",
+      "rating": 8.7,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "3",
+      "title": "Spirited Away",
+      "releaseYear": 2001,
+      "genre": "Animation",
+      "status": "to-watch",
+      "rating": 8.6,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "4",
+      "title": "My Neighbor Totoro",
+      "releaseYear": 2001,
+      "genre": "Animation",
+      "status": "to-watch",
+      "rating": 8.6,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rtGDOeG9LzoerkDGZF9dnVeLppL.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "5",
+      "title": "Interstellar",
+      "releaseYear": 2014,
+      "genre": "Sci-Fi",
+      "status": "to-watch",
+      "rating": 8.7,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "6",
+      "title": "The Dark Knight",
+      "releaseYear": 2008,
+      "genre": "Action",
+      "status": "to-watch",
+      "rating": 9,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "7",
+      "title": "Parasite",
+      "releaseYear": 2019,
+      "genre": "Thriller",
+      "status": "watching",
+      "rating": 8.5,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "8",
+      "title": "Pulp Fiction",
+      "releaseYear": 1994,
+      "genre": "Crime",
+      "status": "watching",
+      "rating": 8.9,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg",
+      "isDeleted": false
+    },
+    {
+      "id": "9",
+      "title": "Coco",
+      "releaseYear": 2017,
+      "genre": "Animation",
+      "status": "to-watch",
+      "rating": 8.4,
+      "posterUrl": "https://image.tmdb.org/t/p/w600_and_h900_face/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
+      "isDeleted": true
+    },
+    {
+      "id": "10",
+      "title": "Dune",
+      "releaseYear": 2021,
+      "genre": "Sci-Fi",
+      "status": "to-watch",
+      "rating": 8,
+      "posterUrl": "https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+      "isDeleted": true
+    },
+    {
+      "title": "The Last Airbender",
+      "releaseYear": 2026,
+      "status": "to-watch",
+      "genre": "Test",
+      "rating": 10,
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BZGQzMzIzODAtZjc5Ni00ODRkLTlhMzMtNTVkOTI4MjBhNWEyXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
+      "id": "Fbg7OF6",
+      "isDeleted": true
+    }
+  ]
+}

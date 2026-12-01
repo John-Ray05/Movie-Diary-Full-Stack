@@ -1,0 +1,25 @@
+
+<header class="watchlist-header">
+  <div class="header-content">
+    <div class="brand-block">
+      <div class="brand-icon" aria-hidden="true">🎬</div>
+      <div>
+        <p class="eyebrow">Your personal cinema companion</p>
+        <h1>Movie Watchlist</h1>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/add-movie" routerLinkActive="active-link">Add movie</a>
+      <a routerLink="/archive" routerLinkActive="active-link">Archive</a>
+    </nav>
+  </div>
+
+  <div class="intro-panel">
+    <p class="intro-copy">
+      Keep track of the movies you want to watch, the ones you have already seen,
+      and every great film you never want to forget.
+    </p>
+  </div>
+</header>

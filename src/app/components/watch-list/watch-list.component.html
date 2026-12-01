@@ -1,0 +1,44 @@
+<section class="watch-list" aria-labelledby="watch-list-title">
+  <div class="section-heading">
+    <div>
+      <p class="section-eyebrow">Your collection</p>
+      <h2 id="watch-list-title">{{ archivedView ? 'Archive' : 'My watchlist' }}</h2>
+    </div>
+    <span class="movie-count">{{ movies.length }} {{ movies.length === 1 ? 'movie' : 'movies' }}</span>
+  </div>
+
+  @if (!archivedView && selectedIds().size > 0) {
+    <div class="selection-toolbar">
+      <span>{{ selectedIds().size }} selected</span>
+      <button type="button" class="delete-selected" [disabled]="isDeletingSelection()" (click)="deleteSelectedMovies()">
+        {{ isDeletingSelection() ? 'Archiving…' : 'Archive selected' }}
+      </button>
+    </div>
+  }
+  @if (deleteMessage()) {
+    <p class="delete-message" [class.delete-error]="deleteMessage()?.startsWith('Could not')" role="status">
+      {{ deleteMessage() }}
+    </p>
+  }
+
+  @if (movies.length) {
+    <div class="movie-grid">
+      @for (movie of movies; track movie.id) {
+        <app-movie-card
+          [movie]="movie"
+          [selectable]="!archivedView"
+          [archived]="archivedView"
+          [selected]="selectedIds().has(movie.id)"
+          [deleting]="deletingIds().has(movie.id)"
+          (selectionChange)="updateSelection($event)"
+          (deleteRequested)="archiveMovie($event)"
+        ></app-movie-card>
+      }
+    </div>
+  } @else {
+    <p class="empty-state">
+      {{ searchTerm ? 'No movies match your search. Try another title, genre, or year.' : archivedView ? 'There are no archived movies.' : 'Your watchlist is empty. Add a movie to get started.' }}
+    </p>
+  }
+</section>
+ 
